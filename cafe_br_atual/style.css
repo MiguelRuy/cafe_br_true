@@ -1,0 +1,562 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+/* CABEÇALHO E NAVEGAÇÃO */
+header {
+    background-color: #8B4513;
+    color: white;
+    padding: 0.75rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: padding 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+header.scrolled {
+    padding: 0.4rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    background-color: #6f3510;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    white-space: nowrap;
+}
+
+/* MENU DE NAVEGAÇÃO */
+nav {
+    position: relative;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    transition: background-color 0.25s, transform 0.2s, box-shadow 0.2s;
+    font-size: 0.95rem;
+}
+
+/* HOVER NO MENU */
+nav ul li a:hover {
+    background-color: #A0522D;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+}
+
+/* Link ativo da seção */
+nav ul li a.active {
+    background-color: #f4f4f4;
+    color: #8B4513;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+}
+
+/* Botão hambúrguer */
+.hamburger {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.6);
+    background: transparent;
+    display: none; /* só aparece no mobile */
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: background-color 0.25s, border-color 0.25s, transform 0.2s;
+}
+
+.hamburger span {
+    position: absolute;
+    width: 60%;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 999px;
+    transition: transform 0.25s, opacity 0.25s, top 0.25s, bottom 0.25s;
+}
+
+.hamburger span:nth-child(1) {
+    top: 30%;
+}
+
+.hamburger span:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hamburger span:nth-child(3) {
+    bottom: 30%;
+}
+
+.hamburger:hover {
+    background-color: rgba(0,0,0,0.12);
+    transform: translateY(-1px);
+}
+
+.hamburger.open span:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ESPAÇAMENTO PARA COMPENSAR O HEADER FIXO */
+section {
+    margin-top: 120px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+section:first-of-type {
+    margin-top: 140px;
+}
+
+/* SEÇÃO DE APRESENTAÇÃO */
+.apresentacao {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.apresentacao h2 {
+    color: #8B4513;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.conteudo-apresentacao {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.texto-intro {
+    flex: 1;
+    min-width: 300px;
+}
+
+.texto-intro p {
+    margin-bottom: 1rem;
+    text-align: justify;
+    font-size: 1.1rem;
+}
+
+.imagem-intro {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.imagem-intro img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* GALERIA DE IMAGENS */
+.galeria {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.galeria h2 {
+    color: #8B4513;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.container-imagens {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.item-galeria {
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+}
+
+.item-galeria img {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+/* HOVER NAS IMAGENS DA GALERIA */
+.item-galeria img:hover {
+    transform: scale(1.05);
+}
+
+.item-galeria p {
+    margin-top: 0.5rem;
+    font-weight: bold;
+    color: #8B4513;
+}
+
+/* SEÇÃO DE VÍDEO */
+.secao-video {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.secao-video h2 {
+    color: #8B4513;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.container-video video {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.container-video figcaption {
+    margin-top: 1rem;
+    font-style: italic;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* SEÇÃO DE LISTA */
+.secao-lista {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.secao-lista h2 {
+    color: #8B4513;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.container-lista ol {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-left: 2rem;
+}
+
+.container-lista li {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* TABELA */
+.secao-tabela {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.secao-tabela h2 {
+    color: #8B4513;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+table th,
+table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #8B4513;
+    color: white;
+    font-weight: bold;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* FORMULÁRIO DE CONTATO */
+.formulario-contato {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.formulario-contato h2 {
+    color: #8B4513;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.formulario-contato form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.campo-formulario {
+    margin-bottom: 1.5rem;
+}
+
+.campo-formulario label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #8B4513;
+}
+
+.campo-formulario input,
+.campo-formulario textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* FOCO NOS CAMPOS DO FORMULÁRIO */
+.campo-formulario input:focus,
+.campo-formulario textarea:focus {
+    outline: none;
+    border-color: #8B4513;
+    box-shadow: 0 0 0 3px rgba(139,69,19,0.2);
+}
+
+/* FEEDBACK DO FORMULÁRIO */
+.form-feedback {
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.form-feedback.sucesso {
+    color: #20794f;
+}
+
+.form-feedback.erro {
+    color: #b3261e;
+}
+
+/* BOTÃO DO FORMULÁRIO */
+button[type="submit"] {
+    background-color: #8B4513;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    display: block;
+    margin: 0 auto;
+}
+
+/* HOVER NO BOTÃO */
+button[type="submit"]:hover {
+    background-color: #A0522D;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+.btn-topo {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 999px;
+    border: none;
+    background-color: #8B4513;
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    z-index: 900;
+    transition: background-color 0.25s, transform 0.2s, opacity 0.25s;
+    opacity: 0;
+}
+
+.btn-topo.show {
+    display: flex;
+    opacity: 1;
+}
+
+.btn-topo:hover {
+    background-color: #A0522D;
+    transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+footer {
+    background-color: #8B4513;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+/* RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS */
+@media (max-width: 768px) {
+
+    .header-container {
+        padding: 0 1rem;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Mostra hambúrguer e esconde menu por padrão */
+    .hamburger {
+        display: flex;
+    }
+
+    nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #8B4513;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.25s ease-out;
+    }
+
+    nav.open {
+        max-height: 260px; /* suficiente para a lista */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.75rem 0 1rem;
+    }
+    
+    nav ul li {
+        margin: 0.2rem 0;
+    }
+
+    section {
+        padding: 1rem 1.25rem;
+        margin-top: 140px;
+    }
+    
+    section:first-of-type {
+        margin-top: 155px;
+    }
+    
+    .conteudo-apresentacao {
+        flex-direction: column;
+    }
+    
+    .container-imagens {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .container-video video {
+        width: 100%;
+        height: auto;
+    }
+    
+    table {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+    
+    section h2 {
+        font-size: 1.5rem;
+    }
+    
+    table th,
+    table td {
+        padding: 8px;
+        font-size: 0.8rem;
+    }
+}
